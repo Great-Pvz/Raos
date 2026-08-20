@@ -16,7 +16,7 @@ shared.Cider = {
 		['Brand'] = { --// AKA 'Show Hotkeys'
 			['Enabled'] = true, 
 			['Feature'] = Color3.fromRGB(255, 255, 255),
-			['Accent'] = Color3.fromRGB(100, 180, 255),
+			['Target'] = Color3.fromRGB(100, 180, 255),
 			['Position'] = 'Low Center',
 		},
 
@@ -68,7 +68,9 @@ shared.Cider = {
 			['Double Tap'] = 'Y',
 			['Sorter'] = 'U',
 			['Anti Future'] = 'N',
+			['Force Hit'] = 'F',
 			['Panic Ground'] = 'X',
+			['Auto Reach'] = 'L',
 		},
 
 		['Gun Whitelist'] = {
@@ -79,42 +81,24 @@ shared.Cider = {
 
 		['FOV'] = {
 			['Silent'] = {
-				['Options'] = '2D',
 				['Width'] = {1, 1},
 				['Height'] = {1, 1},
-				['3D'] = {
-					['Width'] = 6,
-					['Height'] = 6,
-					['Depth'] = 10,
-				},
 				['Visualize'] = {
 					['Enabled'] = false,
 					['Color'] = Color3.fromRGB(255, 255, 255),
 				},
 			},
 			['Aimbot'] = {
-				['Options'] = '2D',
 				['Width'] = {1, 1},
 				['Height'] = {1, 1},
-				['3D'] = {
-					['Width'] = 6,
-					['Height'] = 6,
-					['Depth'] = 10,
-				},
 				['Visualize'] = {
 					['Enabled'] = false,
 					['Color'] = Color3.fromRGB(255, 255, 255),
 				},
 			},
 			['Triggerbot'] = {
-				['Options'] = '2D',
 				['Width'] = {1, 1},
 				['Height'] = {1, 1},
-				['3D'] = {
-					['Width'] = 6,
-					['Height'] = 6,
-					['Depth'] = 10,
-				},
 				['Visualize'] = {
 					['Enabled'] = false,
 					['Color'] = Color3.fromRGB(255, 255, 255),
@@ -163,31 +147,11 @@ shared.Cider = {
 		},
 
 		['Future'] = {
-			['Enabled'] = true,
 			['Lure'] = true,
-
-			['Pistols'] = {
-				['Values'] = {
-					['X'] = 0.023,
-					['Y'] = 0.023,
-					['Z'] = 0.023,
-				},
-			},
-
-			['Shotguns'] = {
-				['Values'] = {
-					['X'] = 0.018,
-					['Y'] = 0.018,
-					['Z'] = 0.018,
-				},
-			},
-
-			['Others'] = {
-				['Values'] = {
-					['X'] = 0.013,
-					['Y'] = 0.013,
-					['Z'] = 0.013,
-				},
+			['Values'] = {
+				['X'] = 0.02301,
+				['Y'] = 0.08002,
+				['Z'] = 0.013005,
 			},
 		},
 	},
@@ -199,12 +163,6 @@ shared.Cider = {
 
 		['Target Part'] = {
 			['Part'] = 'Head',
-		},
-
-		['Closest Point'] = {
-			['Enabled'] = true,
-			['Mode'] = 'Scaled',
-			['Scale'] = 3,
 		},
 
 		['Smoothing'] = {
@@ -266,18 +224,17 @@ shared.Cider = {
 	},
 
 	['Health Bar'] = {
-		['Enabled'] = true,
-		['Position'] = 'Bottom', --// 'Bottom' or 'Top'
+		['Enabled'] = false,
+		['Position'] = 'Bottom', --// 'Bottom', 'Top', 'Left' or 'Right'
 		['Show Armor'] = true, 
-		['Health Color'] = Color3.fromRGB(90, 255, 90),
-		['Armor Color'] = Color3.fromRGB(115, 115, 255),
+		['Health Color'] = Color3.fromRGB(80, 255, 90),
+		['Armor Color'] = Color3.fromRGB(90, 160, 255),
 	},
 
 	['Modifications'] = {
 
 		['Double Tap'] = {
 			['Enabled'] = true,
-			['Mode'] = 'Toggle', --// 'Toggle' or 'Always'
 
 			['Weapon Configs'] = {
 				['Enabled'] = true,
@@ -314,7 +271,7 @@ shared.Cider = {
 
 			['Range Enhancer'] = {
 				['Enabled'] = true,
-				['Value'] = 16,
+				['Value'] = 12,
 				['Use Hooks'] = true,
 			},
 		},
@@ -325,6 +282,10 @@ shared.Cider = {
 			},
 
 			['Wallbang'] = {
+				['Enabled'] = false,
+			},
+
+			['Force Hit'] = { --> doesnt work for xeno & solara
 				['Enabled'] = false,
 			},
 
@@ -487,7 +448,7 @@ shared.Cider = {
 	},
 
 	['Anti Stomp'] = {
-		['Enabled'] = false,
+		['Enabled'] = true,
 	},
 
 	['Panic Ground'] = {
@@ -502,37 +463,39 @@ shared.Cider = {
 		['Enabled'] = true, --// going way too high WILL get you banned, i reccomend around 10-150, 500+ for full rage.
         --// I reccomend you increase the strength higher the ping.
 		['Options'] = {
-			['Strength'] = 75, --// Going too high makes the jitter way too visible to the server
+			['Strength'] = 125, --// Going too high makes the jitter way too visible to the server
 			['Randomness'] = 3,
 			['Spoof Chance'] = 100,
 			['Air Only'] = true,
 			['Vertical'] = true,
 		},
-		['Visualize Server'] = true,
-		['Direction'] = 'Kinematic', --// 'Random', 'Vertical', 'Behind' or 'Kinematic'.
+		['Visualize Server'] = false,
+		['Direction'] = 'Behind', --// 'Random', 'Vertical', 'Behind' or 'Kinematic'.
 		['Adjust Dynamically'] = { --// Boosts the next spoof when an incoming shot's ray passes near you.
 			['Enabled'] = true,
 			['Multiplier'] = 3,
 		},
 	},
 
+	['Auto Reach'] = { --[[
+          [!]
+              this feature is being worked on, do not have high expectations!
+]]
+		['Enabled'] = false,
+		['Reach Mode'] = 'Orbit', --// 'Orbit' or 'Range'. 'Range' makes it so your bullets can hit depending on the weapon.
+		['Reach Distance'] = 4, --// Orbit mode only. Studs between the target
+		['Visualize'] = false,
+	},
+
 	['Char'] = {
 		['Enabled'] = false,
 		['Target'] = 'richoffluau',
-		['Override Animation'] = false,
-
-		['Accessories'] = {
-			['Enabled'] = true,
-			['Headless'] = true,
-			['Korblox'] = true,
-		},
 
 		['Body Size'] = {
-			['Enabled'] = true,
 			['Mode'] = 'Skinny', --// 'Skinny', 'Normal' or 'Fat'.
 		},
 	},
-}
+}		
 
 
 if getgenv().cidercc_cleanup then
