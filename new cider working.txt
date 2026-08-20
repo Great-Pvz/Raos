@@ -100,7 +100,7 @@ shared.Cider = {
 				['Width'] = {1, 1},
 				['Height'] = {1, 1},
 				['Visualize'] = {
-					['Enabled'] = false,
+					['Enabled'] = true,
 					['Color'] = Color3.fromRGB(255, 255, 255),
 				},
 			},
@@ -118,7 +118,7 @@ shared.Cider = {
 		},
 
 		['Target Tracer'] = {
-			['Enabled'] = false,
+			['Enabled'] = true,
 			['Color'] = Color3.fromRGB(255, 85, 85),
 			['Thickness'] = 0.5,
 		},
@@ -137,7 +137,7 @@ shared.Cider = {
 		},
 
 		['Auto Shoot'] = {
-			['Enabled'] = true,
+			['Enabled'] = false,
 			['Wall Check'] = true,
 			['Limit To Weapon Range'] = true,
 		},
@@ -147,7 +147,7 @@ shared.Cider = {
 		},
 
 		['Future'] = {
-			['Lure'] = true,
+			['Lure'] = false,
 			['Values'] = {
 				['X'] = 0.02301,
 				['Y'] = 0.08002,
@@ -157,7 +157,7 @@ shared.Cider = {
 	},
 
 	['Aimbot'] = {
-		['Enabled'] = true,
+		['Enabled'] = false,
 		['Mode'] = 'Toggle',
 		['Max Range'] = math.huge,
 
@@ -187,7 +187,7 @@ shared.Cider = {
 	},
 
 	['Triggerbot'] = {
-		['Enabled'] = false,
+		['Enabled'] = true,
 		['Max Range'] = math.huge,
 		['Limit To Weapon Range'] = true,
 		['Delay'] = 0,
@@ -224,7 +224,7 @@ shared.Cider = {
 	},
 
 	['Health Bar'] = {
-		['Enabled'] = false,
+		['Enabled'] = true,
 		['Position'] = 'Bottom', --// 'Bottom', 'Top', 'Left' or 'Right'
 		['Show Armor'] = true, 
 		['Health Color'] = Color3.fromRGB(80, 255, 90),
@@ -234,10 +234,10 @@ shared.Cider = {
 	['Modifications'] = {
 
 		['Double Tap'] = {
-			['Enabled'] = true,
+			['Enabled'] = false,
 
 			['Weapon Configs'] = {
-				['Enabled'] = true,
+				['Enabled'] = false,
 				['Shotguns'] = {
 					['Enabled'] = true,
 				},
@@ -252,7 +252,7 @@ shared.Cider = {
 
 		['Spread Modifications'] = {
 			['Enabled'] = true,
-			['Value'] = 0.2,
+			['Value'] = 0,
 
 			['Randomizer'] = {
 				['Enabled'] = false,
@@ -272,7 +272,7 @@ shared.Cider = {
 			['Range Enhancer'] = {
 				['Enabled'] = true,
 				['Value'] = 12,
-				['Use Hooks'] = true,
+				['Use Hooks'] = false,
 			},
 		},
 
